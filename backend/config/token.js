@@ -1,0 +1,10 @@
+import jwt from "jsonwebtoken"
+const getToken=async (userId)=>{
+    try {
+        const token = await jwt.sign({userId},process.env.JWT_SECREYT,{expiresIn:"10d"})
+        return token
+    } catch (error) {
+        console.log(error)
+    }
+}
+export default getToken
